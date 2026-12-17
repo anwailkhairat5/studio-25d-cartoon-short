@@ -1,6 +1,6 @@
 ﻿param(
   [string]$Message = "chore: update studio-25d-cartoon-short skill & character rigs",
-  [string]$WorkspacePath = "C:\Users\mp2tm\.gemini\antigravity\scratch\studio-25d-animator"
+  [string]$WorkspacePath = (Join-Path $HOME ".gemini\antigravity\scratch\studio-25d-animator")
 )
 
 Set-Location $PSScriptRoot

@@ -6,20 +6,13 @@ import { EXAM_TABLE_Y } from "../components/sets/VetClinicScene";
 import { NicuPowerState } from "../components/sets/NicuIncubatorScene";
 import { HomeMood } from "../components/sets/CozyHomeScene";
 import { TalkGestureStyle } from "../utils/conversationalGestures";
+import { CameraMovementType, SpeedRampProfile } from "../utils/cameraChoreography";
 
 export const ROKI_FPS = 30;
 export const ROKI_TOTAL_FRAMES = 9330; // 308.35s VO + 2.65s meaningful silence tail
 
 export type RokiSetType = "city" | "park" | "porch" | "bedroom" | "vet" | "home" | "nicu";
-export type RokiCameraStyle =
-  | "smooth"
-  | "handheld"
-  | "urgentShake"
-  | "locked"
-  | "fastTrack"
-  | "snapPush"
-  | "craneRise"
-  | "orbitArc";
+export type RokiCameraStyle = CameraMovementType;
 export type RokiTransitionType = "none" | "whiteFlash" | "darkFade";
 
 export type RokiLightingMood =
@@ -90,6 +83,8 @@ export interface RokiShot {
   set: RokiSetType;
   cameraStyle?: RokiCameraStyle;
   orbitDeg?: number;
+  speedRamp?: SpeedRampProfile;
+  midWaypoint?: [number, number, number];
   transitionIn?: RokiTransitionType;
   isFlashback?: "warm" | "cool";
   lightingMood: RokiLightingMood;

@@ -26,6 +26,7 @@ import {
   RokiShot,
 } from "../story/rokiStory";
 import { MotionBlurOverrideRef } from "./CinematicPostFX";
+import { evaluateCameraChoreography } from "../utils/cameraChoreography";
 
 export interface RokiAudioEnvData {
   fps: number;
@@ -822,109 +823,40 @@ export function RokiFilmScene({
       scene.fog.far = rig.fogFar;
     }
 
-    // Motivated camera movement feel:
-    // - smooth: gentle cinema dolly/arc
-    // - locked: serene static stillness
-    // - handheld: organic emotional closeness
-    // - urgentShake: motivated blackout jolt / panic tremor
-    // - fastTrack: responsive energetic follow/lateral tracking matched to sprint speed + directional motion blur!
-    // - snapPush: brisk emotional push-in with subtle motion momentum
-    const style = shot.cameraStyle ?? "smooth";
-    const easeCurve = (p: number) => {
-      if (style === "fastTrack") {
-        return THREE.MathUtils.clamp(0.18 * p * p * (3 - 2 * p) + 0.82 * p, 0, 1);
-      }
-      if (style === "snapPush") {
-        return 1 - Math.pow(1 - p, 2.4);
-      }
-      if (style === "craneRise") {
-        // video-shotcraft opening/crane-rise-reveal: brief 14% hold on detail -> brisk asymmetric lift + soft cushion!
-        if (p < 0.14) return 0;
-        const u = THREE.MathUtils.clamp((p - 0.14) / 0.86, 0, 1);
-        return 1 - Math.pow(1 - u, 2.35);
-      }
-      return p * p * (3 - 2 * p);
-    };
+    const choreo = evaluateCameraChoreography({
+      movementType: shot.cameraStyle ?? "smooth",
+      progress,
+      totalShotFrames: Math.max(1, shot.endFrame - shot.startFrame),
+      storyTime,
+      frame,
+      cameraStart: shot.cameraStart,
+      cameraEnd: shot.cameraEnd,
+      targetStart: shot.targetStart,
+      targetEnd: shot.targetEnd,
+      fovStart: shot.fovStart,
+      fovEnd: shot.fovEnd,
+      orbitDeg: shot.orbitDeg,
+      impactFrame: shot.nicuBlackoutFrame,
+      speedRamp: shot.speedRamp,
+      midWaypoint: shot.midWaypoint,
+      motionBlurEnabled: true,
+    });
 
-    const smoothP = easeCurve(progress);
-    const totalShotFrames = Math.max(1, shot.endFrame - shot.startFrame);
-    const prevP = easeCurve(Math.max(0, progress - 1 / totalShotFrames));
-
-    let offX = Math.sin(storyTime * 0.42) * 0.012;
-    let offY = Math.cos(storyTime * 0.55) * 0.008;
-    if (style === "locked" || style === "craneRise" || style === "orbitArc") {
-      offX = 0;
-      offY = 0;
-    } else if (style === "handheld") {
-      offX = Math.sin(storyTime * 1.15) * 0.016 + Math.sin(storyTime * 2.3) * 0.005;
-      offY = Math.cos(storyTime * 1.45) * 0.012 + Math.cos(storyTime * 2.7) * 0.004;
-    } else if (style === "fastTrack") {
-      offX = Math.sin(storyTime * 7.5) * 0.014;
-      offY = Math.cos(storyTime * 11.2) * 0.012;
-    } else if (style === "urgentShake") {
-      const blackoutJolt =
-        shot.nicuBlackoutFrame !== undefined && frame >= shot.nicuBlackoutFrame && frame < shot.nicuBlackoutFrame + 16
-          ? Math.exp(-(frame - shot.nicuBlackoutFrame) * 0.22) * 0.045
-          : 0.014;
-      offX = Math.sin(storyTime * 19.0) * blackoutJolt;
-      offY = Math.cos(storyTime * 23.0) * blackoutJolt * 0.85;
-    }
-
-    const tx = THREE.MathUtils.lerp(shot.targetStart[0], shot.targetEnd[0], smoothP);
-    const ty = THREE.MathUtils.lerp(shot.targetStart[1], shot.targetEnd[1], smoothP);
-    const tz = THREE.MathUtils.lerp(shot.targetStart[2], shot.targetEnd[2], smoothP);
-
-    let cx = THREE.MathUtils.lerp(shot.cameraStart[0], shot.cameraEnd[0], smoothP) + offX;
-    let cy = THREE.MathUtils.lerp(shot.cameraStart[1], shot.cameraEnd[1], smoothP) + offY;
-    let cz = THREE.MathUtils.lerp(shot.cameraStart[2], shot.cameraEnd[2], smoothP);
-
-    // video-shotcraft camera/tension-camera-moves: controlled 3D orbital arc around target on climax/reveal beats!
-    if (style === "orbitArc") {
-      const orbitRad = (shot.orbitDeg ?? 18) * (Math.PI / 180) * (smoothP - 0.5);
-      const rx = cx - tx;
-      const rz = cz - tz;
-      const cosO = Math.cos(orbitRad);
-      const sinO = Math.sin(orbitRad);
-      cx = tx + rx * cosO + rz * sinO;
-      cz = tz - rx * sinO + rz * cosO;
-    }
-
-    camera.position.set(cx, cy, cz);
-    lookTargetVec.set(tx, ty, tz);
+    camera.position.set(choreo.position[0], choreo.position[1], choreo.position[2]);
+    lookTargetVec.set(choreo.target[0], choreo.target[1], choreo.target[2]);
     camera.lookAt(lookTargetVec);
+    if (Math.abs(choreo.rollRad) > 0.0001) {
+      camera.rotation.z += choreo.rollRad;
+    }
 
     if (camera instanceof THREE.PerspectiveCamera) {
-      const fov = THREE.MathUtils.lerp(shot.fovStart, shot.fovEnd, smoothP);
-      if (Math.abs(camera.fov - fov) > 0.01) {
-        camera.fov = fov;
+      if (Math.abs(camera.fov - choreo.fov) > 0.01) {
+        camera.fov = choreo.fov;
         camera.updateProjectionMatrix();
       }
     }
 
-    // Deterministic velocity-based Motion Blur ONLY on fast dynamic tracking/push/shock shots (0 blur on calm shots!)
-    if (style === "fastTrack" || style === "snapPush") {
-      const prevCx = THREE.MathUtils.lerp(shot.cameraStart[0], shot.cameraEnd[0], prevP);
-      const prevCy = THREE.MathUtils.lerp(shot.cameraStart[1], shot.cameraEnd[1], prevP);
-      const vx = -(cx - offX - prevCx) * 1.15;
-      const vy = -(cy - offY - prevCy) * 1.15;
-      motionBlurOverrideRef.current.forcedVelocity = [
-        THREE.MathUtils.clamp(vx, -0.026, 0.026),
-        THREE.MathUtils.clamp(vy, -0.02, 0.02),
-      ];
-    } else if (
-      style === "urgentShake" &&
-      shot.nicuBlackoutFrame !== undefined &&
-      frame >= shot.nicuBlackoutFrame &&
-      frame < shot.nicuBlackoutFrame + 12
-    ) {
-      const decay = Math.exp(-(frame - shot.nicuBlackoutFrame) * 0.28);
-      motionBlurOverrideRef.current.forcedVelocity = [
-        Math.sin(storyTime * 21.0) * 0.014 * decay,
-        Math.cos(storyTime * 25.0) * 0.012 * decay,
-      ];
-    } else {
-      motionBlurOverrideRef.current.forcedVelocity = [0, 0];
-    }
+    motionBlurOverrideRef.current.forcedVelocity = choreo.forcedVelocity;
   });
 
   // Motivated atmospheric particles & subtle volumetric window shafts (NEVER in sterile NICU/vet!)

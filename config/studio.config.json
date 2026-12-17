@@ -1,0 +1,81 @@
+{
+  "$schema": "studio-25d-cartoon-short/config-v2",
+  "story": {
+    "mode": "adaptive",
+    "shorts_retention_enabled": false,
+    "target_duration_seconds": [35, 60],
+    "hook_duration_seconds": 1,
+    "loop_enabled": false,
+    "story_recipe": "auto",
+    "mute_test_enabled": true,
+    "retention_targets": {
+      "stayed_to_watch_pct": 70,
+      "avg_percentage_viewed_pct": 100
+    }
+  },
+  "motion": {
+    "continuous_motion": true,
+    "micro_motion_enabled": true,
+    "idle_frequency_hz": [0.25, 0.45],
+    "idle_rotation_degrees": [0.5, 1.5],
+    "idle_scale_variation_percent": [0.5, 2.0],
+    "secondary_motion_delay_frames": [2, 5],
+    "smooth_transitions": true,
+    "default_blend_frames": 18,
+    "contact_constraints": "when_supported"
+  },
+  "camera": {
+    "movement_mode": "adaptive",
+    "static_shots_allowed": true,
+    "dynamic_action_camera": true,
+    "speed_ramping_enabled": "conditional",
+    "motion_blur_enabled": "conditional",
+    "motion_blur_strength": 0.78,
+    "camera_shake_intensity": "adaptive",
+    "max_whole_frame_impacts_per_film": 3,
+    "safe_framing": true,
+    "push_in_fov_change_percent": [3, 8]
+  },
+  "smoke": {
+    "enabled": "conditional",
+    "simulation_mode": "procedural_volumetric_slices",
+    "fluid_blending": true,
+    "particle_supplement": "minimal",
+    "volumetric_quality": "balanced",
+    "dissipation": "gradual",
+    "temporal_stability_check": true
+  },
+  "lighting": {
+    "preserve_original_style": true,
+    "organic_tinted_contrast": "conditional",
+    "contact_shadows": true,
+    "contact_shadow_opacity": 0.36,
+    "contact_shadow_blur": 2.1,
+    "planar_reflections": "conditional",
+    "planar_reflection_opacity": 0.28,
+    "planar_reflection_blur": [300, 100],
+    "bloom": "subtle",
+    "bloom_luminance_threshold": 1.12,
+    "atmosphere": "scene_dependent"
+  },
+  "audio": {
+    "mode": "ask_user",
+    "lip_sync_validation": true,
+    "adaptive_local_agc": true,
+    "final_render_audio_check": true,
+    "offscreen_narration_lip_sync": false,
+    "target_lufs": -14.0
+  },
+  "render": {
+    "quality_profile": "balanced",
+    "fps": 30,
+    "keyframe_gate": true,
+    "full_render_requires_validation": true,
+    "optimize_for_performance": true
+  },
+  "qa": {
+    "root_cause_repair": true,
+    "final_output_inspection": true,
+    "report_unverified_items": true
+  }
+}
