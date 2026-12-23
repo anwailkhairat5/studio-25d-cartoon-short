@@ -15,6 +15,55 @@ export type StoryRecipePreset =
 
 export type QualityProfileId = "preview" | "balanced" | "final";
 
+/**
+ * Interactive Preview & Production Quality Toggle (`QUALITY_MODE`):
+ * - "draft": 60fps real-time Live Preview & motion check (DoF/Motion Blur/SSAO off, standard 1024 shadows)
+ * - "production": Full cinematic Lookdev stills & Final MP4 render (DoF, Motion Blur, SSAO/ContactShadows, 2048 soft shadows, 4x MSAA)
+ */
+export type QualityMode = "draft" | "production";
+
+export interface QualityModePreset {
+  mode: QualityMode;
+  enableDoF: boolean;
+  enableMotionBlur: boolean;
+  enableSSAO: boolean;
+  shadowMapSize: number;
+  multisampling: number;
+  dpr: number;
+  profile: QualityProfileId;
+}
+
+export const QUALITY_MODE_PRESETS: Record<QualityMode, QualityModePreset> = {
+  draft: {
+    mode: "draft",
+    enableDoF: false,
+    enableMotionBlur: false,
+    enableSSAO: false,
+    shadowMapSize: 1024,
+    multisampling: 0,
+    dpr: 1.0,
+    profile: "preview",
+  },
+  production: {
+    mode: "production",
+    enableDoF: true,
+    enableMotionBlur: true,
+    enableSSAO: true,
+    shadowMapSize: 2048,
+    multisampling: 4,
+    dpr: 1.0,
+    profile: "balanced",
+  },
+};
+
+export function resolveQualityMode(fallback: QualityMode = "production"): QualityMode {
+  if (typeof window !== "undefined") {
+    const q = new URLSearchParams(window.location.search).get("qualityMode");
+    if (q === "draft" || q === "production") return q;
+  }
+  return fallback;
+}
+
 export type ConditionalFlag = boolean | "conditional";
 
 export type SmokePresetId =
@@ -124,6 +173,7 @@ export interface StudioProjectConfig {
     targetLufs: number;
   };
   render: {
+    qualityMode: QualityMode;
     qualityProfile: QualityProfileId;
     fps: number;
     keyframeGate: boolean;
@@ -184,6 +234,7 @@ export const DEFAULT_STUDIO_CONFIG: StudioProjectConfig = {
     targetLufs: -14.0,
   },
   render: {
+    qualityMode: "production",
     qualityProfile: "balanced",
     fps: 30,
     keyframeGate: true,

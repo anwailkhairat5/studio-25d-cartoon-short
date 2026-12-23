@@ -67,11 +67,18 @@
     "target_lufs": -14.0
   },
   "render": {
+    "quality_mode": "production",
     "quality_profile": "balanced",
     "fps": 30,
     "keyframe_gate": true,
     "full_render_requires_validation": true,
-    "optimize_for_performance": true
+    "optimize_for_performance": true,
+    "interactive_checkpoints": {
+      "lookdev_stills_count": [3, 4],
+      "require_user_acc_after_lookdev": true,
+      "require_user_acc_after_live_preview": true,
+      "draft_video_fallback": "540p_15fps"
+    }
   },
   "qa": {
     "root_cause_repair": true,

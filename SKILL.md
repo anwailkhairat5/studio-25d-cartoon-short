@@ -39,7 +39,7 @@ Apply these four pillars contextually to every 3D scene so the final film looks 
 **Verified Starter Runtime API (Use ONLY Real Exports — Never Hallucinate Props):**
 - **Rigs:** `Character25D`, `CharacterGirl25D`, `CatCharacter25D`, `DogCharacter25D`, `CartoonEye2D`
 - **Motion & Camera:** `evaluateCameraChoreography` (`src/utils/cameraChoreography.ts`: `locked`, `smooth`, `handheld`, `urgentShake`, `fastTrack`, `snapPush`, `rapidDolly`, `crashZoom`, `whipPan`, `fpvFlythrough`, `speedrampSpline`, `droneSwoop`, `craneRise`, `orbitArc`, `waypoints`, `midWaypoint`, `swoopHeight`, `speedRamp`), `computeConversationalGestures` (`src/utils/conversationalGestures.ts`)
-- **VFX & PostFX:** `CinematicPostFX`, `VolumetricSmoke3D` (8 presets), `ConditionalPlanarReflection` (strictly `enabled` gated), `AtmosphericParticles`, `SkyDome`, `resolveStudioConfig` (`src/config/studioConfig.ts`)
+- **VFX & PostFX:** `CinematicPostFX` (supports `qualityMode="draft" | "production"`), `VolumetricSmoke3D` (8 presets), `ConditionalPlanarReflection` (strictly `enabled` gated), `AtmosphericParticles`, `SkyDome`, `resolveStudioConfig` / `QUALITY_MODE_PRESETS` / `resolveQualityMode` (`src/config/studioConfig.ts`)
 
 ---
 
@@ -73,11 +73,17 @@ Apply these four pillars contextually to every 3D scene so the final film looks 
 
 ---
 
-## 3. Dual-Track Render Architecture (Aligned with `~/.gemini/GEMINI.md`)
+## 3. Dual-Track Render Architecture & Interactive Preview Toggle (`QUALITY_MODE`)
 
+### A. Render Track Selection (Aligned with `~/.gemini/GEMINI.md`)
 Pick ONE clear render track in Phase 0 so there is zero conflict:
 - **Track A — Remotion Combined Workflow (`@remotion/three`):** Use whenever the video combines 3D/2.5D scenes with **Remotion captions, kinetic typography (Slot C), 2D motion overlays, map B-roll (Slot A), or Remotion MP4 rendering**. Pass `const frame = useCurrentFrame()` into the deterministic 3D scene (`storyTime = frame / fps`) inside `<ThreeCanvas>`, and manage sequencing/overlays/audio/export in Remotion.
 - **Track B — Fast GPU Headless (`assets/scripts/render-film.mjs` + FFmpeg ASS):** Use for rapid pure-3D GPU rendering (`~30+ fps` on RTX) without Remotion 2D layers. Because `render-film.mjs` captures `<canvas>` only, **ALWAYS burn subtitles/text via FFmpeg ASS** (9:16 default: `Segoe UI` Bold `58px`, outline `4.8`, shadow `2.8`, steady `MarginV = 420`), never rely on HTML `<div>` overlays!
+
+### B. Interactive Preview & Quality Toggle (`QUALITY_MODE` — Mandatory in Every New Project)
+Every animation project MUST wire the automatic **`QUALITY_MODE`** switch (`"draft"` | `"production"`, via `QUALITY_MODE_PRESETS` & `resolveQualityMode()` in `src/config/studioConfig.ts` and `<CinematicPostFX qualityMode={qualityMode} />`):
+- **`"draft"` (Live Preview & Motion Check):** Temporarily disables heavy post-processing (`Depth of Field`, `Motion Blur`, `SSAO`, `MSAA=0`) and uses standard shadow resolution (`1024×1024`) so browser timeline playback runs smoothly at **60 fps**.
+- **`"production"` (Lookdev Stills & Final Render MP4):** Enables full cinematic visual stack (`DoF`, `Motion Blur`, `SSAO` / `<ContactShadows>`, `PCFSoftShadowMap 2048×2048`, `4× MSAA`, selective `Bloom`, `ACESFilmicToneMapping`).
 
 ---
 
@@ -120,16 +126,21 @@ Confirm missing preferences concisely (skip anything already specified by the us
 - Keep **all** animation purely deterministic from `storyTime = frame / fps` (zero accumulated `useFrame` delta!).
 - **Pass Gate:** `npx tsc --noEmit` exits `0`.
 
-### Phase 4 — Pre-Render Visual & Motion QA Gate (Mandatory)
-**NEVER launch a full render before visually inspecting rendered frames via `read_file`:**
-1. **Single-Keyframe Check** (`--keyframe=N --quality=preview` or Remotion still) on hero, night/lighting, VFX, and dialogue frames.
-2. **Multi-Frame Continuity & Lip-Sync Strip:** Inspect transitions (`speedrampSpline` / `droneSwoop` midpoint & landing, `idle ↔ talk`, `idle ↔ wave/pet`, soft whisper open mouth vs narration closed mouth, headroom + icons, zero pillar occlusion, zero cuff flicker).
-3. **Repair Loop:** Diagnose root cause → patch code → re-capture affected frames (max 3 passes before escalating honestly). Never claim `PASS` without inspecting rendered pixels.
-- **Pass Gate:** All inspected frames pass with `CONSOLE_ERRORS=0`.
+### Phase 4 — Interactive Staged Approval Gate (**WAJIB BERHENTI DI TIAP CHECKPOINT**)
+**NEVER skip straight to Final Render MP4.** Execute these mandatory user checkpoints in order (after internal self-check & repair of any glaring defects, max 3 internal passes):
 
-### Phase 5 — Organic Audio Mix, Final MP4 & Output QA
+1. **Checkpoint 1 — Lookdev Stills (`QUALITY_MODE = "production"`):**
+   - Render **3–4 key still frames (PNG)** in `"production"` mode covering hero character, lighting mood, VFX/environment depth, and dialogue/lip-sync.
+   - Inspect via `read_file` (fix occlusion, clipping, headroom, or lighting defects first), then **STOP** and present the exact PNG file paths to the user for visual, lighting, and environment **ACC**.
+2. **Checkpoint 2 — Live Preview & Motion Draft (`QUALITY_MODE = "draft"`):**
+   - **ONLY after Lookdev is approved (ACC)**, start the local dev server (**Remotion Studio** for Track A or **Vite** `?qualityMode=draft` for Track B) in `"draft"` mode so browser playback runs smoothly at 60 fps, and share the clickable **`localhost` URL** so the user can scrub/play the timeline real-time (or render a fast **`540p 15fps`** draft MP4 if requested/headless).
+   - **STOP** and wait for the user's **ACC** on camera choreography, character motion, and timing before proceeding.
+- **Pass Gate:** Explicit user **ACC** on both Checkpoint 1 (Lookdev) and Checkpoint 2 (Live Preview / Motion Draft).
+
+### Phase 5 — Checkpoint 3: Organic Audio Mix, Final Render (`QUALITY_MODE = "production"`) & Output QA
+**ONLY execute after user ACC on Checkpoint 2 (camera & character motion):**
 1. **Audio Mix (Honor Intake Mode):** Generate organic foley/ambience via Slot D (`earshot` when available, else clean multi-layered procedural foley — zero synthetic cut chimes). Lock music `-6.0 dB` vs gated voice RMS, SFX peak `≤ 0.70×` voice peak, master loudness `-14.0 LUFS` / `-1 dBFS`.
-2. **Final Render:** Export native resolution (`1080×1920` or `1920×1080`, `30 fps`, `libx264 -crf 17 -pix_fmt yuv420p -movflags +faststart`, `aac -b:a 192k`) via Track A (Remotion) or Track B (`render-film.mjs` + FFmpeg ASS).
+2. **Final Render (`QUALITY_MODE = "production"`):** Export native resolution (`1080×1920` or `1920×1080`, `30 fps`, `libx264 -crf 17 -pix_fmt yuv420p -movflags +faststart`, `aac -b:a 192k`) via Track A (Remotion) or Track B (`render-film.mjs` + FFmpeg ASS) with all cinematic effects enabled.
 3. **Final Verification:** Run `ffprobe` (duration, resolution, audio stream), verify zero corrupt/black frames, extract a **12–30 tile contact sheet from the final MP4**, and visually inspect via `read_file` before reporting results honestly (`PASS` / `FAIL` / `NOT TESTED`).
 
 ---

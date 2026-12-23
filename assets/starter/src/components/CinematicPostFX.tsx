@@ -10,6 +10,7 @@ import {
 } from "@react-three/postprocessing";
 import { BlendFunction, Effect, ToneMappingMode } from "postprocessing";
 import { PostFXSettings } from "../types/studio";
+import { QualityMode } from "../config/studioConfig";
 
 const motionBlurFragmentShader = /* glsl */ `
   uniform vec2 uVelocity;
@@ -84,6 +85,8 @@ interface CinematicPostFXProps {
   focusTarget: [number, number, number];
   worldFocusRange: number;
   motionBlurOverrideRef: MutableRefObject<MotionBlurOverrideRef>;
+  /** "draft" disables heavy DoF & Motion Blur for 60fps Live Preview; "production" enables full cinematic PostFX */
+  qualityMode?: QualityMode;
 }
 
 const INITIAL_DOF_TARGET: [number, number, number] = [0, 1.4, 0.1];
@@ -93,7 +96,9 @@ export function CinematicPostFX({
   focusTarget,
   worldFocusRange,
   motionBlurOverrideRef,
+  qualityMode = "production",
 }: CinematicPostFXProps) {
+  const isDraft = qualityMode === "draft";
   const { camera } = useThree();
   const dofRef = useRef<any>(null);
   const prevCamPos = useRef(new THREE.Vector3());
@@ -112,6 +117,12 @@ export function CinematicPostFX({
   const motionBlurEffect = useMemo(() => new CameraMotionBlurEffectImpl(), []);
 
   useFrame((_, rawDelta) => {
+    if (isDraft) {
+      motionBlurEffect.setVelocity(0, 0);
+      motionBlurEffect.setStrength(0);
+      return;
+    }
+
     const delta = Math.max(0.004, Math.min(rawDelta, 0.05));
     camera.getWorldDirection(tempDir);
 
@@ -171,6 +182,14 @@ export function CinematicPostFX({
     prevCamPos.current.copy(camera.position);
     prevCamDir.current.copy(tempDir);
   });
+
+  if (isDraft) {
+    return (
+      <EffectComposer multisampling={0}>
+        <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+      </EffectComposer>
+    );
+  }
 
   return (
     <EffectComposer multisampling={4}>
