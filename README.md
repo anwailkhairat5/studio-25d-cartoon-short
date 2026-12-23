@@ -1,6 +1,6 @@
-# Studio 2.5D Cartoon Short — Modular AI Animation Skill (v2)
+# Studio 2.5D Cartoon Short — Modular AI Animation Skill (v3)
 
-An end-to-end, self-contained **modular AI animation production system** for **2.5D Hybrid animated cartoon shorts** (`9:16` TikTok/Reels/Shorts or `16:9` YouTube) powered by **Three.js (React Three Fiber)**, `@react-three/postprocessing`, adaptive audio-driven lip-sync, layered conversational gestures, dynamic camera choreography, procedural volumetric smoke VFX, conditional planar reflections, and integrated **`video-shotcraft`** cinematography recipes.
+An end-to-end, self-contained **modular AI animation production system** for **2.5D Hybrid animated cartoon shorts** (`9:16` TikTok/Reels/Shorts or `16:9` YouTube) powered by **Three.js (React Three Fiber)**, `@react-three/postprocessing`, **Remotion (`@remotion/three`)** dual-track composition, adaptive ElevenLabs VO lip-sync, layered conversational gestures, **speedramp spline & drone fly-through camera choreography**, procedural volumetric smoke VFX, conditional planar reflections, and integrated **`video-shotcraft`** cinematography recipes.
 
 Because this skill bundles the **exact procedural character rigs, shaders, PBR textures, VFX modules, and 3D sets** inside `assets/starter/`, anyone who installs this skill gets **100% identical character art style, outlines, eyes, hair, and visual craft** on Windows, macOS, or Linux!
 
@@ -18,26 +18,29 @@ Because this skill bundles the **exact procedural character rigs, shaders, PBR t
 
 ---
 
-## Modular Architecture (13 Coordinated Modules)
+## Modular Architecture & Lazy Optional Integrations (v3)
 
-Instead of one monolithic prompt, the skill is organized around a shared configuration (`config/studio.config.json`) and 9 selectively loaded module specifications covering all 13 production domains:
+Designed for crisp, bug-free execution on both flagship and lightweight models (like Gemini Helium), `SKILL.md` orchestrates shared defaults (`config/studio.config.json`), 11 selectively loaded module files, and 5 lazy on-demand integration slots (**Remotion/Maps**, **HyperFrames 2D FX**, **Kinetic Typography**, **Earshot/Real-Sound**, and **Mocap/glTF**):
 
 ```text
 studio-25d-cartoon-short/
-├── SKILL.md                               # Modular orchestrator, Intake, Pipeline & Engine Gotchas
+├── SKILL.md                               # Concise v3 orchestrator, 6-Phase State Machine, Dual-Track Remotion/GPU & 12 Engine Gotchas
 ├── config/
-│   └── studio.config.json                 # Shared quality profiles (preview/balanced/final), camera, VFX, lighting & QA config
+│   ├── studio.config.json                 # Shared quality profiles (preview/balanced/final), camera, VFX, lighting & QA config
+│   └── emotions_library.json              # Optional 24-emotion atomic recipe reference (additive add-on)
 ├── references/
 │   ├── modules/
-│   │   ├── 01-director-brain-and-story.md         # Modules 01-02: Audit, Orchestration, Director Brain, Narrative Integrity
-│   │   ├── 02-viral-shorts-retention.md           # Module 03: Opt-in Viral Shorts Storytelling & Six-Beat Retention
-│   │   ├── 03-character-dna-and-worlds.md         # Modules 04-05: Character DNA, Silhouette Diversity & Living 3D Worlds
-│   │   ├── 04-motion-and-interaction.md           # Modules 06-07: Motion Continuity, Transition Graph & Physical Interaction
-│   │   ├── 05-camera-and-shotcraft.md             # Module 08: Dynamic Camera Choreography, Speed Ramps & Shotcraft
-│   │   ├── 06-volumetric-smoke-vfx.md             # Module 09: Procedural Multi-Slice 3D FBM Volumetric Smoke (8 Presets)
-│   │   ├── 07-lighting-materials-reflections.md   # Module 10: Time-of-Day Lighting, PBR Micro-Maps & Conditional Reflections
-│   │   ├── 08-audio-lipsync-flashbacks.md         # Module 11: Adaptive Per-Phrase Lip-Sync, Foley Mix & Flashbacks
-│   │   └── 09-render-optimization-and-qa.md       # Modules 12-13: Quality Profiles, Keyframe Gate & Autonomous QA Loop
+│   │   ├── 01-director-brain-and-story.md         # Audit, Orchestration, Director Brain, Narrative Integrity
+│   │   ├── 02-viral-shorts-retention.md           # Opt-in Viral Shorts Storytelling & Six-Beat Retention
+│   │   ├── 03-character-dna-and-worlds.md         # Character DNA, Silhouette Diversity & Living 3D Worlds
+│   │   ├── 04-motion-and-interaction.md           # Motion Continuity, Transition Graph & Physical Interaction
+│   │   ├── 05-camera-and-shotcraft.md             # Dynamic Camera, Speedramp Spline, Drone Swoop & Shotcraft
+│   │   ├── 06-volumetric-smoke-vfx.md             # Procedural Multi-Slice 3D FBM Volumetric Smoke (8 Presets)
+│   │   ├── 07-lighting-materials-reflections.md   # Time-of-Day Lighting, PBR Micro-Maps & Conditional Reflections
+│   │   ├── 08-audio-lipsync-flashbacks.md         # Adaptive Per-Phrase Lip-Sync, Portable Earshot Foley & Flashbacks
+│   │   ├── 09-render-optimization-and-qa.md       # Quality Profiles, Keyframe Gate & Autonomous QA Loop
+│   │   ├── 10-realism-physicality.md              # Optional Additive Guide: Realism & Physicality
+│   │   └── 11-advanced-facial-expression.md       # Optional Additive Guide: Advanced Facial Expression Engine
 │   ├── shotcraft-integration.md           # Shot decision matrix & anti-repetition rules
 │   ├── character-design-sheets.md         # Silhouette diversity registry & design sheets
 │   └── video-shotcraft/                   # 51 bundled cinematography & transition cards (MIT / Vincentwei1021)
@@ -45,11 +48,11 @@ studio-25d-cartoon-short/
     ├── starter/                           # Ready-to-copy React Three Fiber 2.5D engine & exact character rigs!
     │   └── src/
     │       ├── config/                    # studioConfig.ts (runtime typed config + quality presets)
-    │       ├── components/                # Character25D, CharacterGirl25D, CatCharacter25D, DogCharacter25D, CartoonEye2D, CinematicPostFX, VfxShowcasePlayer
+    │       ├── components/                # Character25D, CharacterGirl25D, CatCharacter25D, DogCharacter25D, CartoonEye2D, CinematicPostFX, ProfilePortraitRenderer, VfxShowcasePlayer
     │       ├── components/vfx/            # VolumetricSmoke3D.tsx (8 GLSL presets), ConditionalPlanarReflection.tsx
-    │       ├── components/sets/           # SunnyPark, HomePorch, Bedroom, CozyHome, City, VetClinic, NICU, FlowerShop, Cemetery, SkyDome, AtmosphericParticles
-    │       ├── components/props/          # RealisticRoseBouquet, SculptedSupercar3D, LuxuryMansionEstate, SculptedDiamondRing
-    │       └── utils/                     # cameraChoreography.ts, conversationalGestures.ts, hairGeometry.ts, proceduralTextures.ts
+    │       ├── components/sets/           # TrainStation, SneezeBreakaway, SunnyPark, HomePorch, Bedroom, CozyHome, City, VetClinic, NICU, FlowerShop, Cemetery, SkyDome, AtmosphericParticles
+    │       ├── components/props/          # BatteryIcon3D, RealisticRoseBouquet, SculptedSupercar3D, LuxuryMansionEstate, SculptedDiamondRing
+    │       └── utils/                     # cameraChoreography.ts (speedrampSpline + droneSwoop), conversationalGestures.ts, hairGeometry.ts, proceduralTextures.ts
     ├── scripts/
     │   ├── render-film.mjs                # Cross-platform GPU Playwright renderer (--quality=preview|balanced|final, --keyframe=N)
     │   ├── build_lipsync_env.py           # Adaptive per-phrase AGC + multi-viseme lip-sync generator

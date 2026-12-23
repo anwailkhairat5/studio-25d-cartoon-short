@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "description": "Style-agnostic recipe targets for the existing rig adapter. Values are configurable art-direction starting points, not universal emotion truths.",
+  "defaults": {
+    "valueRange": {
+      "unsigned": [
+        0,
+        1
+      ],
+      "signed": [
+        -1,
+        1
+      ]
+    },
+    "curve": "smooth",
+    "intensity": 1.0,
+    "blendPolicy": "normalize_weights_and_keep_neutral_remainder",
+    "manualOverridePriority": [
+      "frame_timeline",
+      "shot",
+      "character",
+      "recipe",
+      "neutral"
+    ],
+    "blinkIntervalSeconds": [
+      2.5,
+      5.0
+    ],
+    "blinkClosedFrames": 3,
+    "deterministicSeed": "sceneId+characterId+cueId"
+  },
+  "recipes": {
+    "bahagia_tulus": {
+      "category": "joy",
+      "atomic": {
+        "browInnerUp_L": 0.12,
+        "browInnerUp_R": 0.12,
+        "eyeSquint_L": 0.28,
+        "eyeSquint_R": 0.28,
+        "cheekRaise_L": 0.55,
+        "cheekRaise_R": 0.55,
+        "mouthCornerUp_L": 0.72,
+        "mouthCornerUp_R": 0.72
+      },
+      "posture": {
+        "headPitch": -0.04,
+        "headTilt": 0.0,
+        "shoulderTension": 0.12,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.35,
+        "hold": 0.8,
+        "release": 0.45
+      },
+      "blinkPolicy": "normal"
+    },
+    "ketawa_santai": {
+      "category": "joy",
+      "atomic": {
+        "eyeSquint_L": 0.38,
+        "eyeSquint_R": 0.38,
+        "cheekRaise_L": 0.52,
+        "cheekRaise_R": 0.52,
+        "mouthCornerUp_L": 0.72,
+        "mouthCornerUp_R": 0.72,
+        "jawOpen": 0.28
+      },
+      "posture": {
+        "headPitch": -0.06,
+        "headTilt": 0.02,
+        "shoulderTension": 0.18,
+        "shoulderBounceHz": 2.5
+      },
+      "timing": {
+        "attack": 0.25,
+        "hold": 0.9,
+        "release": 0.35
+      },
+      "blinkPolicy": "normal"
+    },
+    "ngakak_pecah": {
+      "category": "joy",
+      "atomic": {
+        "eyeSquint_L": 0.72,
+        "eyeSquint_R": 0.72,
+        "cheekRaise_L": 0.78,
+        "cheekRaise_R": 0.78,
+        "mouthCornerUp_L": 0.88,
+        "mouthCornerUp_R": 0.88,
+        "jawOpen": 0.72
+      },
+      "posture": {
+        "headPitch": -0.12,
+        "headTilt": 0.04,
+        "shoulderTension": 0.55,
+        "shoulderBounceHz": 5
+      },
+      "timing": {
+        "attack": 0.12,
+        "hold": 1.2,
+        "release": 0.5
+      },
+      "blinkPolicy": "allow"
+    },
+    "bangga_puas": {
+      "category": "pride",
+      "atomic": {
+        "browOuterUp_L": 0.18,
+        "browOuterUp_R": 0.18,
+        "eyelidDroop_L": 0.12,
+        "eyelidDroop_R": 0.12,
+        "mouthCornerUp_L": 0.35,
+        "mouthCornerUp_R": 0.35,
+        "lipPress": 0.12
+      },
+      "posture": {
+        "headPitch": -0.14,
+        "headTilt": 0.0,
+        "shoulderTension": 0.24,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.55,
+        "hold": 1.0,
+        "release": 0.6
+      },
+      "blinkPolicy": "normal"
+    },
+    "lega": {
+      "category": "relief",
+      "atomic": {
+        "browInnerUp_L": 0.16,
+        "browInnerUp_R": 0.16,
+        "eyeSquint_L": 0.15,
+        "eyeSquint_R": 0.15,
+        "mouthCornerUp_L": 0.32,
+        "mouthCornerUp_R": 0.32,
+        "jawOpen": 0.08
+      },
+      "posture": {
+        "headPitch": 0.06,
+        "headTilt": 0.0,
+        "shoulderTension": 0.08,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.7,
+        "hold": 0.65,
+        "release": 0.8
+      },
+      "blinkPolicy": "normal"
+    },
+    "kagum_terpesona": {
+      "category": "awe",
+      "atomic": {
+        "browInnerUp_L": 0.62,
+        "browInnerUp_R": 0.62,
+        "eyeWide_L": 0.52,
+        "eyeWide_R": 0.52,
+        "jawOpen": 0.18,
+        "mouthCornerUp_L": 0.18,
+        "mouthCornerUp_R": 0.18
+      },
+      "posture": {
+        "headPitch": -0.1,
+        "headTilt": -0.03,
+        "shoulderTension": 0.16,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.18,
+        "hold": 1.1,
+        "release": 0.7
+      },
+      "blinkPolicy": "slow"
+    },
+    "kesal_tertahan": {
+      "category": "anger",
+      "atomic": {
+        "browInnerDown_L": 0.32,
+        "browInnerDown_R": 0.32,
+        "browSqueeze": 0.4,
+        "eyeSquint_L": 0.24,
+        "eyeSquint_R": 0.24,
+        "lipPress": 0.5,
+        "mouthCornerDown_L": 0.12,
+        "mouthCornerDown_R": 0.12
+      },
+      "posture": {
+        "headPitch": 0.03,
+        "headTilt": 0.0,
+        "shoulderTension": 0.48,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.35,
+        "hold": 0.9,
+        "release": 0.5
+      },
+      "blinkPolicy": "slow"
+    },
+    "marah_meledak": {
+      "category": "anger",
+      "atomic": {
+        "browInnerDown_L": 0.78,
+        "browInnerDown_R": 0.78,
+        "browSqueeze": 0.82,
+        "eyeWide_L": 0.22,
+        "eyeWide_R": 0.22,
+        "jawOpen": 0.68,
+        "teethClench": 0.35,
+        "mouthStretch_L": 0.38,
+        "mouthStretch_R": 0.38
+      },
+      "posture": {
+        "headPitch": -0.03,
+        "headTilt": 0.0,
+        "shoulderTension": 0.86,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.12,
+        "hold": 0.7,
+        "release": 0.55
+      },
+      "blinkPolicy": "slow"
+    },
+    "menjerit_teriak": {
+      "category": "anger/fear",
+      "atomic": {
+        "browInnerUp_L": 0.48,
+        "browInnerUp_R": 0.48,
+        "eyeWide_L": 0.7,
+        "eyeWide_R": 0.7,
+        "jawOpen": 0.95,
+        "mouthStretch_L": 0.65,
+        "mouthStretch_R": 0.65
+      },
+      "posture": {
+        "headPitch": -0.08,
+        "headTilt": 0.0,
+        "shoulderTension": 0.9,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.1,
+        "hold": 0.45,
+        "release": 0.4
+      },
+      "blinkPolicy": "suppress_during_peak"
+    },
+    "dendam_sinis": {
+      "category": "anger/social",
+      "atomic": {
+        "browInnerDown_L": 0.24,
+        "browInnerDown_R": 0.42,
+        "eyelidDroop_L": 0.28,
+        "eyelidDroop_R": 0.42,
+        "eyeSquint_L": 0.22,
+        "eyeSquint_R": 0.35,
+        "mouthCornerUp_L": 0.42,
+        "mouthCornerUp_R": 0.08,
+        "lipPress": 0.24
+      },
+      "posture": {
+        "headPitch": 0.12,
+        "headTilt": -0.08,
+        "shoulderTension": 0.36,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.45,
+        "hold": 1.0,
+        "release": 0.7
+      },
+      "blinkPolicy": "very_slow"
+    },
+    "geram_mengancam": {
+      "category": "anger",
+      "atomic": {
+        "browInnerDown_L": 0.68,
+        "browInnerDown_R": 0.68,
+        "browSqueeze": 0.62,
+        "eyeSquint_L": 0.48,
+        "eyeSquint_R": 0.48,
+        "noseSneer_L": 0.25,
+        "noseSneer_R": 0.25,
+        "teethClench": 0.55,
+        "lipPress": 0.35
+      },
+      "posture": {
+        "headPitch": 0.06,
+        "headTilt": 0.0,
+        "shoulderTension": 0.78,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.22,
+        "hold": 0.9,
+        "release": 0.5
+      },
+      "blinkPolicy": "slow"
+    },
+    "mengejek_smirk": {
+      "category": "social",
+      "atomic": {
+        "mouthCornerUp_L": 0.62,
+        "mouthCornerUp_R": 0.08,
+        "eyelidDroop_L": 0.18,
+        "eyelidDroop_R": 0.25,
+        "browOuterUp_L": 0.18,
+        "browOuterUp_R": 0.04,
+        "eyeSquint_L": 0.12,
+        "eyeSquint_R": 0.2
+      },
+      "posture": {
+        "headPitch": 0.04,
+        "headTilt": -0.1,
+        "shoulderTension": 0.16,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.4,
+        "hold": 0.7,
+        "release": 0.45
+      },
+      "blinkPolicy": "slow"
+    },
+    "sombong_angkuh": {
+      "category": "social",
+      "atomic": {
+        "eyelidDroop_L": 0.35,
+        "eyelidDroop_R": 0.35,
+        "browOuterUp_L": 0.15,
+        "browOuterUp_R": 0.15,
+        "mouthCornerUp_L": 0.12,
+        "mouthCornerUp_R": 0.12,
+        "lipPress": 0.12
+      },
+      "posture": {
+        "headPitch": -0.16,
+        "headTilt": 0.02,
+        "shoulderTension": 0.2,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.65,
+        "hold": 0.9,
+        "release": 0.65
+      },
+      "blinkPolicy": "slow"
+    },
+    "curiga_menyelidik": {
+      "category": "social",
+      "atomic": {
+        "browInnerDown_L": 0.12,
+        "browInnerDown_R": 0.25,
+        "browOuterUp_L": 0.08,
+        "browOuterUp_R": 0.28,
+        "eyeSquint_L": 0.1,
+        "eyeSquint_R": 0.22,
+        "mouthCornerDown_L": 0.08,
+        "mouthCornerDown_R": 0.08
+      },
+      "posture": {
+        "headPitch": 0.02,
+        "headTilt": -0.12,
+        "shoulderTension": 0.25,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.3,
+        "hold": 0.8,
+        "release": 0.5
+      },
+      "blinkPolicy": "slow"
+    },
+    "jijik_ilfeel": {
+      "category": "social",
+      "atomic": {
+        "noseSneer_L": 0.45,
+        "noseSneer_R": 0.3,
+        "browInnerDown_L": 0.18,
+        "browInnerDown_R": 0.18,
+        "eyeSquint_L": 0.25,
+        "eyeSquint_R": 0.25,
+        "mouthCornerDown_L": 0.38,
+        "mouthCornerDown_R": 0.38,
+        "lipPress": 0.12
+      },
+      "posture": {
+        "headPitch": 0.08,
+        "headTilt": -0.06,
+        "shoulderTension": 0.3,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.25,
+        "hold": 0.65,
+        "release": 0.45
+      },
+      "blinkPolicy": "normal"
+    },
+    "canggung_malu": {
+      "category": "social",
+      "atomic": {
+        "browInnerUp_L": 0.28,
+        "browInnerUp_R": 0.28,
+        "eyeSquint_L": 0.1,
+        "eyeSquint_R": 0.1,
+        "cheekRaise_L": 0.18,
+        "cheekRaise_R": 0.18,
+        "mouthCornerUp_L": 0.2,
+        "mouthCornerUp_R": 0.2,
+        "jawOpen": 0.04
+      },
+      "posture": {
+        "headPitch": 0.14,
+        "headTilt": 0.08,
+        "shoulderTension": 0.28,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.35,
+        "hold": 0.6,
+        "release": 0.55
+      },
+      "blinkPolicy": "allow"
+    },
+    "senyum_palsu_munafik": {
+      "category": "social",
+      "atomic": {
+        "mouthCornerUp_L": 0.42,
+        "mouthCornerUp_R": 0.42,
+        "cheekRaise_L": 0.06,
+        "cheekRaise_R": 0.06,
+        "eyeSquint_L": 0.02,
+        "eyeSquint_R": 0.02,
+        "lipPress": 0.1
+      },
+      "posture": {
+        "headPitch": 0.0,
+        "headTilt": 0.0,
+        "shoulderTension": 0.22,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.5,
+        "hold": 0.9,
+        "release": 0.5
+      },
+      "blinkPolicy": "slow"
+    },
+    "kecewa_berat": {
+      "category": "sadness",
+      "atomic": {
+        "browInnerUp_L": 0.35,
+        "browInnerUp_R": 0.35,
+        "browInnerDown_L": 0.12,
+        "browInnerDown_R": 0.12,
+        "eyelidDroop_L": 0.3,
+        "eyelidDroop_R": 0.3,
+        "mouthCornerDown_L": 0.5,
+        "mouthCornerDown_R": 0.5,
+        "lipPress": 0.15
+      },
+      "posture": {
+        "headPitch": 0.18,
+        "headTilt": 0.02,
+        "shoulderTension": 0.08,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.6,
+        "hold": 1.2,
+        "release": 0.8
+      },
+      "blinkPolicy": "normal"
+    },
+    "sedih_menahan_tangis": {
+      "category": "sadness",
+      "atomic": {
+        "browInnerUp_L": 0.58,
+        "browInnerUp_R": 0.58,
+        "eyeSquint_L": 0.18,
+        "eyeSquint_R": 0.18,
+        "mouthCornerDown_L": 0.38,
+        "mouthCornerDown_R": 0.38,
+        "lipTremble": 0.35,
+        "lipPress": 0.3
+      },
+      "posture": {
+        "headPitch": 0.16,
+        "headTilt": 0.02,
+        "shoulderTension": 0.38,
+        "shoulderBounceHz": 4.5
+      },
+      "timing": {
+        "attack": 0.65,
+        "hold": 1.1,
+        "release": 0.7
+      },
+      "blinkPolicy": "allow"
+    },
+    "menangis_histeris": {
+      "category": "sadness",
+      "atomic": {
+        "browInnerUp_L": 0.7,
+        "browInnerUp_R": 0.7,
+        "eyeWide_L": 0.18,
+        "eyeWide_R": 0.18,
+        "mouthCornerDown_L": 0.55,
+        "mouthCornerDown_R": 0.55,
+        "jawOpen": 0.45,
+        "lipTremble": 0.72
+      },
+      "posture": {
+        "headPitch": 0.12,
+        "headTilt": 0.04,
+        "shoulderTension": 0.78,
+        "shoulderBounceHz": 5
+      },
+      "timing": {
+        "attack": 0.18,
+        "hold": 1.0,
+        "release": 0.65
+      },
+      "blinkPolicy": "allow"
+    },
+    "pengkhianatan_hancur": {
+      "category": "betrayal",
+      "atomic": {
+        "browInnerUp_L": 0.62,
+        "browInnerUp_R": 0.62,
+        "eyeWide_L": 0.55,
+        "eyeWide_R": 0.55,
+        "pupilScale": 0.28,
+        "jawOpen": 0.08,
+        "lipTremble": 0.42,
+        "mouthCornerDown_L": 0.18,
+        "mouthCornerDown_R": 0.18
+      },
+      "posture": {
+        "headPitch": 0.06,
+        "headTilt": 0.02,
+        "shoulderTension": 0.42,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.12,
+        "hold": 0.3,
+        "release": 0.8
+      },
+      "blinkPolicy": "suppress_during_peak",
+      "microBeats": [
+        {
+          "at": 0.0,
+          "duration": 0.3,
+          "overrides": {
+            "eyeWide_L": 0.65,
+            "eyeWide_R": 0.65,
+            "pupilScale": 0.25
+          },
+          "head": {
+            "headPitch": -0.05
+          }
+        },
+        {
+          "at": 0.3,
+          "duration": 0.8,
+          "overrides": {
+            "browInnerUp_L": 0.62,
+            "browInnerUp_R": 0.62,
+            "lipTremble": 0.42
+          },
+          "head": {
+            "headPitch": 0.12
+          }
+        }
+      ]
+    },
+    "panik_ketakutan": {
+      "category": "fear",
+      "atomic": {
+        "browInnerUp_L": 0.65,
+        "browInnerUp_R": 0.65,
+        "eyeWide_L": 0.72,
+        "eyeWide_R": 0.72,
+        "jawOpen": 0.16,
+        "lipPress": 0.08
+      },
+      "posture": {
+        "headPitch": -0.04,
+        "headTilt": 0.05,
+        "shoulderTension": 0.82,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.14,
+        "hold": 0.55,
+        "release": 0.6
+      },
+      "blinkPolicy": "allow"
+    },
+    "syok_membeku": {
+      "category": "shock",
+      "atomic": {
+        "browInnerUp_L": 0.62,
+        "browInnerUp_R": 0.62,
+        "eyeWide_L": 0.78,
+        "eyeWide_R": 0.78,
+        "pupilScale": 0.3,
+        "jawOpen": 0.12,
+        "lipPress": 0.08
+      },
+      "posture": {
+        "headPitch": -0.03,
+        "headTilt": 0.0,
+        "shoulderTension": 0.55,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.08,
+        "hold": 0.5,
+        "release": 0.8
+      },
+      "blinkPolicy": "suppress_during_peak"
+    },
+    "putus_asa_kosong": {
+      "category": "despair",
+      "atomic": {
+        "eyelidDroop_L": 0.62,
+        "eyelidDroop_R": 0.62,
+        "browInnerUp_L": 0.18,
+        "browInnerUp_R": 0.18,
+        "mouthCornerDown_L": 0.38,
+        "mouthCornerDown_R": 0.38,
+        "lipPress": 0.08
+      },
+      "posture": {
+        "headPitch": 0.2,
+        "headTilt": 0.0,
+        "shoulderTension": 0.04,
+        "shoulderBounceHz": 0
+      },
+      "timing": {
+        "attack": 0.9,
+        "hold": 1.4,
+        "release": 1.0
+      },
+      "blinkPolicy": "slow"
+    }
+  }
+}

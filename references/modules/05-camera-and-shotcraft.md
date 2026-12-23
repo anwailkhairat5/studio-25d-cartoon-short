@@ -17,13 +17,16 @@ Never conflate distinct techniques:
 - `whipPan`: Fast rotational lateral sweep with directional speed-blur peak & brake-tail ease-out settle (`shot-transitions.md`).
 - `fastTrack`: Linear-weighted responsive tracking matched to sprinting/chasing speed + deterministic screen-space velocity motion blur.
 - `fpvFlythrough`: High-energy banked 3D camera path weaving through environment geometry with smooth look-ahead.
+- `speedrampSpline`: Anti-jump-cut same-world 3D Bezier/Catmull-Rom spline (`midWaypoint` or `waypoints`) with automatic `slow_fast_slow` speedramp (slow depart → fast mid-glide → smooth cushion lock-on) and directional velocity motion blur.
+- `droneSwoop`: Long-distance "Drone Pull-Back & Swoop" — pulls back & rises by `swoopHeight` to establishing aerial altitude, glides rapidly across the world, and swoops down smoothly onto the destination character/point with subtle aerial banking roll and velocity motion blur.
 - `orbitArc`: Controlled 18°–42° 3D orbital sweep around subject (`tension-camera-moves.md`).
 - `craneRise`: Detail hold → brisk asymmetric lift & pull-back (`opening/crane-rise-reveal.md`).
 - `urgentShake`: Exponentially decaying impact/blackout jolt (capped at `≤ 3` whole-frame impacts per film per `R4`!).
 - `speedRamp`: Configurable piecewise time-remap (`slow → fast → slow` or `fast → cushion`) applied to camera progress when `speed_ramping_enabled` is active.
 
 ## 2. Action-Responsive Rules & Continuous One-Shot Design
-- **Fast Action**: Match subject velocity (`fastTrack`, `whipPan`, `fpvFlythrough`) with proportional directional motion blur (`forcedVelocity`) — never drag behind a sprinting subject.
+- **Anti-Jump-Cut Continuous Travel**: Within the same 3D world, use `speedrampSpline` or `droneSwoop` (for long distance / multi-zone moves) instead of jarring jump cuts; keep motivated OTS dialogue reverse-shots and cross-world flashback cuts when they serve story clarity.
+- **Fast Action & Speedramps**: Match subject velocity (`fastTrack`, `whipPan`, `fpvFlythrough`, `speedrampSpline`, `droneSwoop`) with proportional directional motion blur (`forcedVelocity`) — zero out velocity automatically on arrival so landing frames stay razor-sharp.
 - **Calm / Emotional Beats**: Keep `forcedVelocity = [0, 0]` (razor-sharp faces & eyes!) with restrained push-in (`3–8%` FOV or gentle dolly), `orbitArc`, or `locked` stillness.
 - **Rack Focus**: Interpolate `focusTarget → focusTargetEnd` and drive `dof.target.copy(focusVec)` directly in `CinematicPostFX.tsx`.
 - **Continuous One-Shot Paths**: Supported via waypoint splines or doorway/foreground occlusion wipes when spatially plausible; never force a oner when a clean cut improves emotional clarity.

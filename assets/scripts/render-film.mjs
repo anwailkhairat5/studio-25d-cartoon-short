@@ -183,7 +183,7 @@ async function main() {
           for (const f of slice) {
             const extraWait = f !== prevFrame + 1;
             const b64 = await page.evaluate(
-              async ({ fr, extra }) => {
+              async ({ fr, extra, jq }) => {
                 await window.__SET_FRAME(fr);
                 if (extra) await new Promise((r) => requestAnimationFrame(r));
                 const c = document.querySelector("canvas");
